@@ -1,0 +1,595 @@
+---
+title: 单选题：资源共享与 Internet
+description: 电子邮件、FTP/HTTP、DNS、URL、共享权限与网络操作系统逐题解析
+---
+
+# 单选题：资源共享与 Internet
+
+原文题号存在跳号：第 13 题后直接出现第 15 题；第 36 题后直接出现第 38 题；第 43 题后直接出现第 45 题。以下保留原编号，不推测缺失题目。
+
+## 逐题解析
+
+### 1. 哪种网络的出现为 Internet 以及网络标准化建设打下了坚实基础？
+
+A. Ethernet　B. ARPAnet　C. NSFnet　D. Internet
+
+<details><summary>题库答案：B｜ARPANET</summary>
+
+**解析：**ARPANET 是美国高级研究计划局资助的早期分组交换计算机网络，推动了网络互联、协议研究和 TCP/IP 的发展，是现代 Internet 历史的重要前身。
+
+**辨析：**Ethernet 是局域网技术；NSFNET 后来成为美国学术网络骨干；Internet 是全球互联网络本身。
+
+</details>
+
+### 2. 电子邮件收信人从邮件服务器自己的邮箱中取出邮件，使用什么协议？
+
+A. SMTP　B. POP3　C. TCP　D. FTP
+
+<details><summary>题库答案：B｜POP3</summary>
+
+**解析：**POP3 是邮件读取协议，客户端通过它从邮件服务器获取邮箱中的邮件。SMTP 主要负责邮件提交和服务器之间的邮件传输。
+
+**补充：**现代邮件客户端也常使用 IMAP 同步服务器端邮箱状态；本题在给定选项中选 POP3。
+
+</details>
+
+### 3. FTP 协议的默认端口是什么？
+
+A. 20　B. 21　C. 25　D. 80
+
+<details><summary>题库答案：B｜21</summary>
+
+**解析：**FTP 控制连接默认使用 TCP 21 端口。传统主动模式下，服务器数据连接通常使用 TCP 20 端口。
+
+**易错点：**20 是传统主动模式的数据端口；21 是 FTP 控制连接端口。
+
+</details>
+
+### 4. HTTP 协议的默认端口是什么？
+
+A. 20　B. 21　C. 25　D. 80
+
+<details><summary>题库答案：D｜80</summary>
+
+**解析：**HTTP 明文连接默认使用 TCP 80 端口；HTTPS 通常使用 TCP 443，HTTP/3 则基于 QUIC/UDP，常见服务端口也是 443。
+
+</details>
+
+### 5. Internet 网站域名地址中的 GOV 表示什么？
+
+A. 政府部门　B. 商业部门　C. 网络机构　D. 非盈利组织
+
+<details><summary>题库答案：A｜政府部门</summary>
+
+**解析：**.gov 是政府机构使用的顶级域名。题库所指通常是美国 .gov 域名体系；其他国家也可能有本国政府域名规则，例如中国常见 gov.cn。
+
+**辨析：**.com 常用于商业机构；.org 常用于组织；.net 最初面向网络相关机构。
+
+</details>
+
+### 6. 默认情况下，访问计算机共享资源的用户能够做什么，但无法更改内容？
+
+A. 完全控制　B. 更改　C. 读取　D. 下载
+
+<details><summary>题库答案：C｜读取</summary>
+
+**解析：**读取权限允许查看或打开共享资源，但不允许修改、删除或重新配置资源。完全控制和更改权限包含更高层次的操作能力。
+
+</details>
+
+### 7. 希望其他同学浏览文件，但不允许修改，应该把共享访问类型设置为什么？
+
+A. 隐藏　B. 完全控制　C. 只读　D. 不共享
+
+<details><summary>题库答案：C｜只读</summary>
+
+**解析：**只读权限允许查看和读取文件，不允许写入或修改。隐藏共享只是改变资源是否容易被浏览发现，并不等同于权限控制。
+
+**安全提醒：**共享权限与 NTFS 文件系统权限可能叠加，实际有效权限通常由二者共同决定。
+
+</details>
+
+### 8. 若允许别人访问自己的共享资源，首先要为该用户设置什么？
+
+A. 计算机名　B. IP 地址　C. 工作组名　D. 帐户名
+
+<details><summary>题库答案：D｜帐户名</summary>
+
+**解析：**访问控制需要识别访问者身份，并依据用户或用户组授予权限。帐户名用于标识用户，之后还需通过密码或其他身份验证机制确认身份。
+
+</details>
+
+### 9. Windows 7 普通用户 Helen 的密码被别人更改，旧密码无法登录。要让 Helen 重新登录且其他设置不变，应该怎么做？
+
+A. 删除并重建同名帐户　B. 设置“用户不能更改密码”　C. 管理员重新设置 Helen 的密码　D. 只有 Helen 能修改自己的密码
+
+<details><summary>原题库标注答案：B｜技术核验：C 更符合题意</summary>
+
+**解析：**题干说明密码已经被更改，旧密码无法登录。要恢复登录，管理员应使用管理员帐户为 Helen 重设密码，因此 C 才能直接解决当前问题。
+
+**为什么原答案 B 不成立：**“用户不能更改密码”只能限制用户将来主动修改密码，不能把已被更改的密码恢复为旧密码，也不能自动让旧密码重新有效。
+
+**结论：**原题答案键标注 B，但按题干当前状态，建议将 C 视为技术上正确的操作。若考试仍沿用旧答案键，应向出题/任课教师确认评分口径。
+
+</details>
+
+### 10. E-mail 地址的格式是什么？
+
+A. 用户名@域名邮件主机　B. @用户名邮件主机域名　C. 用户名邮件主机域名@　D. 用户名@邮件主机域名
+
+<details><summary>题库答案：D｜用户名@邮件主机域名</summary>
+
+**解析：**电子邮件地址通常采用 local-part@domain 的形式，@ 左侧是邮箱名/本地部分，右侧是域名部分。例如 student@example.edu.cn。
+
+**易错点：**@ 不能省略；域名在 @ 右侧。
+
+</details>
+
+### 11. ADSL 下行速率为 10 Mbps，理论上每秒可下载多少 bit？
+
+A. 1024 字节　B. 10×1024 字节　C. 10×1024 位　D. 10×1024×1024 位
+
+<details><summary>题库答案：D｜10×1024×1024 位（按题库换算）</summary>
+
+**解析：**题目按 1 Mbit = 1024 Kbit、1 Kbit = 1024 bit 的二进制换算习惯，得到 10×1024×1024 bit/s。
+
+**核验提示：**网络速率标准通常采用十进制单位：1 Mbit/s = 1,000,000 bit/s。按严格 SI 单位，10 Mbps = 10,000,000 bit/s；按二进制单位应写 10 Mibit/s。题库的 D 是传统教材换算口径，不能与十进制 Mbps 混用。
+
+**单位提醒：**题目问的是 bit/s，不是 Byte/s；换算成字节每秒还需除以 8。
+
+</details>
+
+### 12. 下列哪一种软件不是局域网操作系统软件？
+
+A. Windows NT Server　B. Netware　C. SQL Server　D. UNIX
+
+<details><summary>题库答案：C｜SQL Server</summary>
+
+**解析：**Windows NT Server、NetWare 和 UNIX 可作为网络服务器操作系统或具备网络操作系统功能。SQL Server 是数据库管理系统，运行在操作系统之上，负责数据库存储、查询和管理。
+
+</details>
+
+### 13. 在 Windows 工作组中，默认能够在本地 SAM 数据库创建和管理本地用户帐户的是什么帐户？
+
+A. Guest　B. Administrator　C. 普通用户　D. Guests 组
+
+<details><summary>题库答案：B｜Administrator</summary>
+
+**解析：**Administrator 是 Windows 本地内置管理员帐户，拥有管理本地用户和组的权限。SAM（Security Accounts Manager）数据库保存本地帐户信息。
+
+**安全提醒：**日常使用不应长期以管理员权限运行普通应用，遵循最小权限原则。
+
+</details>
+
+### 15. 文件服务器 192.168.1.3/24 共享文件夹 software，访问时应在“运行”中输入什么？
+
+A. \\192.168.1.3\D　B. \\192.168.1.3/D:\software　C. \\192.168.1.3\software　D. \\software
+
+<details><summary>题库答案：C｜\\192.168.1.3\software</summary>
+
+**解析：**Windows 网络共享使用 UNC 路径：服务器名或 IP 后接共享名。访问共享文件夹时填写共享名 software，而不是服务器本地磁盘分区路径 D:\software。
+
+**易错点：**本地路径与网络共享路径不是一回事。服务器可以把 D:\software 目录发布为共享名 software，客户端只需使用共享名访问。
+
+</details>
+
+### 16. 下列哪项不属于 DNS 区域类型？
+
+A. 标准辅助区域　B. 逆向解析区域　C. Active Directory 集成区域　D. 标准主要区域
+
+<details><summary>题库答案：B｜逆向解析区域（按题库分类）</summary>
+
+**解析：**标准主要区域、标准辅助区域和 Active Directory 集成区域是按区域数据存储/复制方式划分的类型；正向查找区域与反向查找区域则是按解析方向或命名空间划分。
+
+**核验提示：**“逆向解析区域”确实是 DNS 区域的一种，只是它与其他三个选项采用了不同分类维度。严格来说，题干问“DNS 区域类型”不够准确；如果问“区域存储类型”，B 才是不同维度的选项。
+
+</details>
+
+### 17. 超文本的核心是什么？
+
+A. 链接　B. 网络　C. 图像　D. 声音
+
+<details><summary>题库答案：A｜链接</summary>
+
+**解析：**超文本通过链接把不同文档或资源关联起来，用户可以沿链接跳转，形成非线性的信息组织结构。图像和声音可以是超文本中的内容，但不是其核心机制。
+
+</details>
+
+### 18. 在 http://www.sou.org.cn 中，www.sou.org.cn 是什么？
+
+A. 域名　B. 文件　C. 邮箱　D. 国家
+
+<details><summary>题库答案：A｜域名</summary>
+
+**解析：**www.sou.org.cn 是 URL 中的主机名/域名部分，浏览器通过 DNS 查询它对应的 IP 地址。http 是协议方案，后面的路径（如果有）用于定位资源。
+
+</details>
+
+### 19. 通常所说的 ADSL 是指什么？
+
+A. 上网方式　B. 电脑品牌　C. 网络服务商　D. 网页制作技术
+
+<details><summary>题库答案：A｜上网方式（教材口径）</summary>
+
+**解析：**ADSL（非对称数字用户线路）是一种利用普通电话铜线提供宽带接入的技术，下行速率通常高于上行速率。
+
+**核验提示：**ADSL 严格来说是一种 DSL 宽带接入技术，不是完整的“上网方式”分类，也不是 ISP。题库用 A 作为最接近的选项。
+
+</details>
+
+### 20. 浏览网页时，鼠标移动到超链接区域，指针一般变成什么形状？
+
+A. 小手　B. 双向箭头　C. 禁止图案　D. 下拉箭头
+
+<details><summary>题库答案：A｜小手形状</summary>
+
+**解析：**浏览器通常使用手形指针提示该区域可点击或可激活，例如超链接和按钮。这是常见图形界面交互约定。
+
+</details>
+
+### 21. 下列四项中，哪一个表示域名？
+
+A. www.cctv.com　B. abc@school.com　C. lgxy@china.com　D. 202.96.68.1234
+
+<details><summary>题库答案：A｜www.cctv.com</summary>
+
+**解析：**A 是域名/主机名形式；B、C 是电子邮件地址；D 看起来像 IPv4 地址，但第四段 1234 超过 255，因此不是合法 IPv4 地址。
+
+</details>
+
+### 22. 下列哪种软件可以查看 WWW 信息？
+
+A. 游戏软件　B. 财务软件　C. 杀毒软件　D. 浏览器软件
+
+<details><summary>题库答案：D｜浏览器软件</summary>
+
+**解析：**浏览器通过 HTTP/HTTPS 等应用层协议请求 Web 资源，解析 HTML、CSS、JavaScript 并显示网页。
+
+</details>
+
+### 23. 电子邮件地址 stu@sou.edu.cn 中的 sou.edu.cn 代表什么？
+
+A. 用户名　B. 学校名　C. 学生姓名　D. 邮件服务器名称
+
+<details><summary>题库答案：D｜邮件服务器名称（原题库答案）</summary>
+
+**技术核验：**严格来说，sou.edu.cn 是电子邮件地址中的域名部分，标识邮箱所属的邮件域；它不一定直接等于某一台具体邮件服务器的主机名。真正的邮件服务器通常由 DNS 的 MX 记录指定。
+
+**考试口径：**原题把域名部分简化称为“邮件服务器名称”，按题库答案记 D；理解时应使用更准确的“邮件域名”概念。
+
+</details>
+
+### 24. 文件夹共享属性中的三种访问类型为完全控制、更改和什么？
+
+A. 共享　B. 只读　C. 不完全　D. 不共享
+
+<details><summary>题库答案：B｜只读</summary>
+
+**解析：**传统 Windows 文件共享权限常见三类为读取、更改、完全控制；题库将“读取”表述为“只读”。读取允许浏览和打开，不允许写入或删除。
+
+</details>
+
+### 25. 计算机网络最突出的特点是什么？
+
+A. 资源共享　B. 运算精度高　C. 运算速度快　D. 内存容量大
+
+<details><summary>题库答案：A｜资源共享</summary>
+
+**解析：**网络使用户能够共享数据、软件、硬件和服务，例如共享文件、打印机、存储和应用系统。运算精度、速度和内存容量属于单台计算机的性能指标。
+
+</details>
+
+### 26. Internet Explorer 收藏夹的主要作用是什么？
+
+A. 收藏图片　B. 收藏邮件　C. 收藏网址　D. 收藏文档
+
+<details><summary>题库答案：C｜网址</summary>
+
+**解析：**浏览器收藏夹用于保存网页地址，便于以后快速重新访问。现代浏览器通常称为书签。
+
+</details>
+
+### 27. 网址 www.sou.edu.cn 中的 cn 表示什么？
+
+A. 英国　B. 美国　C. 日本　D. 中国
+
+<details><summary>题库答案：D｜中国</summary>
+
+**解析：**.cn 是中国的国家和地区顶级域名（ccTLD）。
+
+</details>
+
+### 28. Internet 上专门用于传输文件的协议是什么？
+
+A. FTP　B. HTTP　C. NEWS　D. Word
+
+<details><summary>题库答案：A｜FTP</summary>
+
+**解析：**FTP 是传统文件传输协议，支持文件上传、下载和目录操作。现代环境中也常用 HTTPS、SFTP、SCP 等方式传输文件。
+
+**易错点：**SFTP 是基于 SSH 的文件传输协议，与 FTP 不是同一个协议。
+
+</details>
+
+### 29. 下列哪项主要用于在 Internet 上交流信息？
+
+A. DOS　B. Word　C. Excel　D. E-mail
+
+<details><summary>题库答案：D｜E-mail</summary>
+
+**解析：**电子邮件用于通过网络发送和接收信息，支持文字、附件和多媒体内容。DOS 是操作系统/命令环境，Word 和 Excel 是办公软件。
+
+</details>
+
+### 30. 在浏览器中输入 http://www.sou.edu.cn 是一个什么？
+
+A. 协议　B. 网址　C. 新闻组　D. 邮件信箱
+
+<details><summary>题库答案：B｜网址</summary>
+
+**解析：**完整字符串是一个 URL（统一资源定位符），由方案 http、主机名 www.sou.edu.cn 等部分组成。题库用“网址”作为通俗表达。
+
+</details>
+
+### 31. 免费电子信箱 lgxy@sina.com 中，账号是哪一部分？
+
+A. lgxy　B. @sina.com　C. @sina　D. sina.com
+
+<details><summary>题库答案：A｜lgxy</summary>
+
+**解析：**电子邮件地址的 @ 左侧是邮箱本地部分/账号，右侧是域名。这里 lgxy 是账号，sina.com 是域名。
+
+</details>
+
+### 32. HTTP 是一种什么？
+
+A. 域名　B. 高级语言　C. 服务器名称　D. 超文本传输协议
+
+<details><summary>题库答案：D｜超文本传输协议</summary>
+
+**解析：**HTTP（Hypertext Transfer Protocol）是应用层协议，规定客户端与服务器之间请求和响应的消息格式及语义。
+
+</details>
+
+### 33. 上 Internet 浏览信息时，下列哪一个不是浏览器？
+
+A. Chrome　B. Firefox　C. Word　D. Internet Explorer
+
+<details><summary>题库答案：C｜Word</summary>
+
+**解析：**Chrome、Firefox 和 Internet Explorer 是 Web 浏览器；Word 是文字处理软件，不是浏览器。
+
+</details>
+
+### 34. 个人计算机通过电话线拨号接入 Internet，需要使用什么设备？
+
+A. 交换机　B. 调制解调器　C. 电话机　D. 浏览器软件
+
+<details><summary>题库答案：B｜调制解调器</summary>
+
+**解析：**调制解调器（Modem）负责数字信号与适合电话线路传输的模拟信号之间的调制和解调。拨号上网时代，计算机通过 Modem 接入电话网和 Internet。
+
+**时代背景：**现代家庭宽带通常使用光猫、路由器或有线/无线接入设备，不再使用传统电话拨号 Modem。
+
+</details>
+
+### 35. 用 IE 浏览网页时，在地址栏输入网址通常可以省略什么？
+
+A. http://　B. ftp://　C. mailto://　D. news://
+
+<details><summary>题库答案：A｜http://（旧浏览器口径）</summary>
+
+**解析：**旧版浏览器在输入网址时可能自动补全 http:// 等协议前缀，因此教材认为可省略 http://。
+
+**时代背景：**现代浏览器通常优先使用 HTTPS、自动升级或通过搜索框处理输入，不能把“必定自动补成 HTTP”作为今天的普遍规则。
+
+</details>
+
+### 36. Internet 中 URL 的含义是什么？
+
+A. 统一资源定位器　B. Internet 协议　C. 简单邮件传输协议　D. 传输控制协议
+
+<details><summary>题库答案：A｜统一资源定位符</summary>
+
+**解析：**URL（Uniform Resource Locator）用于定位资源，通常包含方案、主机、端口、路径、查询参数和片段等部分。
+
+**辨析：**HTTP 是应用层协议；SMTP 是邮件传输协议；TCP 是传输层协议。
+
+</details>
+
+### 38. 要顺利发送和接收电子邮件，题库认为必需的设备是什么？
+
+A. 打印机　B. 邮件服务器　C. 扫描仪　D. Web 服务器
+
+<details><summary>题库答案：B｜邮件服务器</summary>
+
+**解析：**电子邮件服务依赖邮件服务器接收、存储、转发和投递邮件。发送通常使用 SMTP；接收可使用 POP3 或 IMAP。
+
+**核验提示：**实际使用邮件还需要终端、网络连接和邮件客户端或 Web 邮箱界面。题目问服务端基础设施时选邮件服务器。
+
+</details>
+
+### 39. 关于 Internet，以下哪种说法正确？
+
+A. Internet 属于美国　B. 属于联合国　C. 属于国际红十字会　D. 不属于某个国家或组织
+
+<details><summary>题库答案：D｜不属于某个国家或组织</summary>
+
+**解析：**Internet 是由全球众多自治网络互联形成的网络体系，不归某一个国家或单一组织所有。其治理涉及多方组织、技术社群、运营商、政府和用户。
+
+</details>
+
+### 40. 要给某人发送 E-mail，必须知道他的什么？
+
+A. 姓名　B. 邮政编码　C. 家庭地址　D. 电子邮件地址
+
+<details><summary>题库答案：D｜电子邮件地址</summary>
+
+**解析：**邮件系统根据收件人邮箱地址确定投递域和邮箱。姓名可能重复，邮政编码和家庭地址也不是邮件投递所需的地址标识。
+
+</details>
+
+### 41. Internet 的中文规范译名是什么？
+
+A. 因特网　B. 教科网　C. 局域网　D. 广域网
+
+<details><summary>题库答案：A｜因特网</summary>
+
+**解析：**Internet 的常见中文译名为“因特网”，也常称“互联网”。教科网是教育科研网络，局域网和广域网是网络范围分类。
+
+</details>
+
+### 42. 连接到 Internet 的计算机中，必须安装的协议是什么？
+
+A. 双边协议　B. TCP/IP 协议　C. NetBEUI 协议　D. SPSS 协议
+
+<details><summary>题库答案：B｜TCP/IP 协议族</summary>
+
+**解析：**Internet 基于 TCP/IP 协议族运行。实际主机还可能使用 UDP、ICMP、DNS、HTTP 等协议，但 IP 是互联网络的基础网络层协议。
+
+</details>
+
+### 43. 下列哪一项符合 URL 格式？
+
+A. Http//www.sou.org.cn　B. Http:www.sou.org.cn　C. Http://www. sou.edu.cn　D. Http:/www.sou.edu.cn
+
+<details><summary>原题库答案：C｜技术核验：原文选项均存在格式问题</summary>
+
+**解析：**标准 URL 形式应为 http://www.sou.edu.cn。A 缺少冒号；B 的冒号后缺少双斜线；D 只有一个斜线。C 虽然有 http://，但原文在 www. 与 sou.edu.cn 之间多了一个空格，按原样也不是规范主机名。
+
+**结论：**原题大概率想把 C 作为正确答案，但原文选项存在空格错误。正式使用前应将 C 修订为 http://www.sou.edu.cn。
+
+</details>
+
+### 45. Internet 起源于哪个国家？
+
+A. 美国　B. 英国　C. 德国　D. 澳大利亚
+
+<details><summary>题库答案：A｜美国</summary>
+
+**解析：**ARPANET 由美国国防部高级研究计划局资助，早期节点和研究机构主要位于美国，因此 Internet 的历史起源通常归于美国。
+
+**核验提示：**现代 Internet 是全球共同建设和运营的网络，不等于“Internet 属于美国”。
+
+</details>
+
+### 46. 下列说法错误的是哪一项？
+
+A. 电子邮件是 Internet 基本服务　B. 电子邮件快速、高效、方便、价廉　C. 可向全球网络用户发送信息　D. 可发送的多媒体只有文字和图像
+
+<details><summary>题库答案：D｜只有文字和图像</summary>
+
+**解析：**电子邮件除文字和图像外，还可以携带音频、视频、压缩文件、文档等附件。A、B、C 是对电子邮件服务特点的概括。
+
+</details>
+
+### 47. 主机域名 lgxy.sou.edu.cn 中，哪一部分表示主机名？
+
+A. cn　B. edu　C. sou　D. lgxy
+
+<details><summary>题库答案：D｜lgxy</summary>
+
+**解析：**按该域名的层次结构，最左侧的 lgxy 是主机名/主机标签；sou.edu.cn 是其上级域名部分。域名从右向左逐级表示层次。
+
+</details>
+
+### 48. 负责电子邮件发送的应用层协议是什么？
+
+A. FTP　B. PPP　C. SMTP　D. IP
+
+<details><summary>题库答案：C｜SMTP</summary>
+
+**解析：**SMTP 用于邮件提交和邮件服务器之间的传输。POP3 和 IMAP 用于接收/同步邮箱内容，但本题没有提供这两个选项。
+
+**易错点：**发送邮件通常选 SMTP；取回邮件通常选 POP3 或 IMAP。
+
+</details>
+
+### 49. 顶级域名中，表示商业机构的是哪一个？
+
+A. com　B. org　C. net　D. edu
+
+<details><summary>题库答案：A｜.com</summary>
+
+**解析：**.com 最初面向商业机构；.org 常用于组织；.net 最初面向网络相关机构；.edu 主要用于符合条件的教育机构。
+
+</details>
+
+### 50. 顶级域名中，表示教育机构的是哪一个？
+
+A. com　B. org　C. net　D. edu
+
+<details><summary>题库答案：D｜.edu</summary>
+
+**解析：**.edu 是教育机构常用顶级域名。具体注册资格取决于域名注册管理政策。
+
+</details>
+
+### 51. 下列哪项不是网络操作系统的基本任务？
+
+A. 明确本地资源与网络资源之间的差异　B. 提供基本网络服务　C. 管理网络共享资源　D. 提供网络安全服务
+
+<details><summary>题库答案：A（原题库答案）｜核验：题干与答案口径有争议</summary>
+
+**解析：**网络操作系统通常提供用户与资源管理、文件/打印共享、身份验证、访问控制和网络服务等功能。A 所述“让用户区分本地资源与网络资源”并非现代网络操作系统必须强调的基本任务；很多系统反而追求访问透明性。
+
+**核验提示：**“明确本地资源与网络资源之间的差异”若解释为系统需要管理和区分资源来源，也可能属于系统职责。题目没有给出教材定义，原答案 A 可作为题库口径，但不宜当成无争议的技术结论。
+
+</details>
+
+### 52. Internet 服务提供者的英文缩写是什么？
+
+A. DSS　B. NII　C. IIS　D. ISP
+
+<details><summary>题库答案：D｜ISP</summary>
+
+**解析：**ISP 是 Internet Service Provider，即互联网服务提供商，向用户提供互联网接入或相关服务。
+
+</details>
+
+### 53. 以下哪一个属于网络操作系统？
+
+A. DOS　B. Windows XP　C. Windows 7　D. Windows Server 2012
+
+<details><summary>题库答案：D｜Windows Server 2012</summary>
+
+**解析：**Windows Server 是面向服务器场景的操作系统，提供目录服务、文件共享、网络管理和服务器角色等功能。Windows XP/7 主要是桌面操作系统，DOS 是早期单用户操作系统。
+
+**核验提示：**桌面 Windows 也具备网络功能，并不代表它们完全不能参与网络服务；题目考查的是典型服务器操作系统。
+
+</details>
+
+### 54. Internet 最初创建的目的是什么？
+
+A. 政治　B. 军事　C. 经济　D. 教育
+
+<details><summary>题库答案：B｜军事（历史背景口径）</summary>
+
+**解析：**ARPANET 由美国国防部高级研究计划局资助，目标包括促进研究机构间计算资源共享和网络通信研究，因此教材常将其归纳为军事/国防研究背景。
+
+**核验提示：**更严谨的说法是“由美国国防部资助的科研网络项目”，并非简单地说 Internet 从一开始就是一个纯军事通信系统。
+
+</details>
+
+### 55. 普通家庭使用的电视机通过什么设备可以实现上网？
+
+A. 调制解调器　B. 网卡　C. 机顶盒　D. 集线器
+
+<details><summary>题库答案：C｜机顶盒</summary>
+
+**解析：**智能电视机顶盒可以连接家庭网络，并提供网页、视频和流媒体应用等服务。传统电视本身通常没有完整的网络应用环境，需要外接设备扩展。
+
+</details>
+
+## 本节高频知识归纳
+
+| 主题 | 记忆要点 |
+| --- | --- |
+| 邮件协议 | SMTP 发送；POP3/IMAP 接收或同步 |
+| 常见端口 | FTP 控制 21；HTTP 80；HTTPS 443；SMTP 常见 25/587/465（用途不同） |
+| 名称解析 | DNS 将域名解析为 IP；MX 记录定位邮件接收服务器 |
+| URL | 方案 + 主机 + 可选端口/路径/查询等 |
+| 共享权限 | 读取/只读；更改；完全控制 |
+| Windows 网络 | DHCP 分配地址；DNS 解析域名；UNC 通过服务器与共享名访问 |
+
+**必须订正/核对：**第 9 题密码重置答案、第 16 题 DNS 区域分类、第 23 题域名概念、第 43 题 URL 空格、第 51 题网络操作系统任务，均不应不加辨析地照背原答案。

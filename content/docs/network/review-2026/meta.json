@@ -1,0 +1,15 @@
+{
+  "title": "2026 期末复习题精讲",
+  "icon": "BookOpenCheck",
+  "description": "逐题解析原题库，核验答案并标注易错与争议",
+  "pages": [
+    "index",
+    "single-network-basics",
+    "single-devices",
+    "single-lan",
+    "single-internet",
+    "single-security",
+    "multiple",
+    "true-false"
+  ]
+}

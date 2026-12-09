@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-v2
   cancel-in-progress: true
 
 jobs:
